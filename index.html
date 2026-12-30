@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Cinematic intro: plays on EVERY load of this page (skipped only for visitors who
+         turned on "reduce motion" in their system settings) -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!rm) {
+          d.classList.add("ld-live", "is-loading");
+          // safety net in case loader.js never runs
+          addEventListener("load", function () {
+            if (!window.rvGate)
+              d.classList.remove("ld-live", "is-loading");
+          });
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/buttons.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/vehicles.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/toast.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/loader.css" />
+    <link rel="stylesheet" href="css/fx.css" />
+    <title>Premium car rental | ROVANTA</title>
+  </head>
+
+  <body data-page="index">
+    <!-- Cinematic intro (see css/loader.css + JS/loader.js) -->
+    <div class="ld" id="ld" role="status" aria-label="Loading Rovanta">
+      <div class="ld-spill"></div>
+      <div class="ld-door t"></div>
+      <div class="ld-door b"></div>
+      <div class="ld-seam"></div>
+      <div class="ld-hud" aria-hidden="true">
+        <div class="ld-brand">Rovanta</div>
+      </div>
+      <div class="ld-fx" aria-hidden="true">
+        <canvas class="ld-cv"></canvas>
+        <div class="ld-grain"></div>
+        <div class="ld-vig"></div>
+      </div>
+      <div class="ld-car" aria-hidden="true">
+        <img src="images/hero-car-top.png" alt="" onerror="this.parentNode.style.display='none'" />
+      </div>
+      <div class="ld-ui">
+        <div class="ld-row">
+          <div aria-hidden="true">
+            <span class="ld-status">Cold start</span>
+            <span class="ld-count"><span class="ld-num">000</span><i>%</i></span>
+          </div>
+          <div class="ld-ctl">
+            <button class="ld-skip" type="button">Skip intro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="logo" aria-label="Rovanta home">
+          <img src="assects/logo.png" alt="" />
+        </a>
+        <nav class="nav" id="nav" aria-label="Main">
+          <a href="index.html">Home</a><a href="listings.html">Fleet</a
+          ><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+        </nav>
+        <div class="auth-buttons" id="auth"></div>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <!-- Poster scene: the road is an image (images/hero-road.png), the car sits on top of it -->
+        <div class="hero-scene">
+          <div class="hero-brand" aria-hidden="true">Rovanta</div>
+          <div class="hero-stage">
+            <img class="hero-car" src="images/hero-car-top.png" alt="" />
+          </div>
+        </div>
+        <div class="hero-base">
+          <div class="container hero-text">
+            <span class="ey">Premium car rental</span>
+            <h1>For Those Who Refuse Ordinary</h1>
+            <p>
+              Luxury sedans, grand tourers and everyday cars — clear daily
+              rates, no hidden fees, and booking in minutes.
+            </p>
+            <div class="cta-row">
+              <a class="btn" href="listings.html">Browse the fleet</a>
+              <a class="btn g" href="contact.html">Contact us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sec find">
+        <div class="container">
+          <h2>Find your drive</h2>
+          <p class="mut sub">Browse by category</p>
+          <div class="cats">
+            <a class="cat all" style="overflow: hidden" href="listings.html"
+              ><span class="cat-pic"
+                ><img
+                  src="images/categories/all-cars.png"
+                  style="transform: scale(3)"
+                  alt="" /></span
+              ><span class="cat-name">View all cars</span></a
+            >
+            <a class="cat" href="listings.html?type=Luxury%20sedan">
+              <span class="cat-pic"
+                ><img src="images/categories/luxury-car.png" alt=""
+              /></span>
+              <span class="cat-name">Luxury</span>
+            </a>
+            <a class="cat" href="listings.html?type=Sports%20coupe">
+              <span class="cat-pic"
+                ><img src="images/categories/sports-car.png" alt=""
+              /></span>
+              <span class="cat-name">Sports</span>
+            </a>
+            <a class="cat" href="listings.html?type=SUV">
+              <span class="cat-pic"
+                ><img src="images/categories/suv.png" alt=""
+              /></span>
+              <span class="cat-name">SUV</span>
+            </a>
+            <a class="cat" href="listings.html?type=Grand%20tourer">
+              <span class="cat-pic"
+                ><img src="images/categories/gt-car.png" alt=""
+              /></span>
+              <span class="cat-name">Grand tourer</span>
+            </a>
+            <a class="cat" href="listings.html?type=Compact%20sedan">
+              <span class="cat-pic"
+                ><img src="images/categories/compact-car.png" alt=""
+              /></span>
+              <span class="cat-name">Compact</span>
+            </a>
+            <a class="cat" href="listings.html?type=Van">
+              <span class="cat-pic"
+                ><img src="images/categories/van.png" alt=""
+              /></span>
+              <span class="cat-name">Van</span>
+            </a>
+          </div>
+        </div>
+        <div class="container">
+          <div class="brands-head">
+            <div>
+              <h2>Popular brands</h2>
+              <p class="mut sub">
+                Hover to pause · tap any brand to see its cars
+              </p>
+            </div>
+            <a class="btn" href="brands.html"
+              >View all brands <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="brands" aria-label="Popular brands">
+            <div class="brand-track">
+              <a class="brand" href="listings.html?q=Mercedes"
+                ><span class="blogo mono" aria-hidden="true">
+                  <img src="images/brands/mercides-logo.png" alt="" /></span
+                ><span>Mercedes</span></a
+              >
+              <a class="brand" href="listings.html?q=BMW"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/bmw-logo.png" alt="" /></span
+                ><span>BMW</span></a
+              >
+              <a class="brand" href="listings.html?q=Bentley"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img
+                    src="images/brands/bentally-logo.png"
+                    style="transform: scale(1.5)"
+                    alt="" /></span
+                ><span>Bentley</span></a
+              >
+              <a class="brand" href="listings.html?q=Porsche"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/porsche-logo.png" alt="" /></span
+                ><span>Porsche</span></a
+              >
+              <a class="brand" href="listings.html?q=Lamborghini"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/Lamborghini-logo.png" alt="" /></span
+                ><span>Lamborghini</span></a
+              >
+              <a class="brand" href="listings.html?q=Rolls-Royce"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/RollsRoyce-logo.png" alt="" /></span
+                ><span>Rolls-Royce</span></a
+              >
+              <a class="brand" href="listings.html?q=Ferrari"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img
+                    src="images/brands/Ferrari-logo.png"
+                    style="transform: translateY(-10px)"
+                    alt="" /></span
+                ><span>Ferrari</span></a
+              >
+              <a class="brand" href="listings.html?q=McLaren"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img
+                    src="images/brands/McLaren-logo.png"
+                    style="transform: scale(1.5)"
+                    alt="" /></span
+                ><span>McLaren</span></a
+              >
+              <a class="brand" href="listings.html?q=Audi"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/Audi-logo.png" alt="" /></span
+                ><span>Audi</span></a
+              >
+              <a class="brand" href="listings.html?q=Aston%20Martin"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img
+                    src="images/brands/Aston Martin-logo.png"
+                    style="transform: scale(1.5)"
+                    alt="" /></span
+                ><span>Aston Martin</span></a
+              >
+              <a class="brand" href="listings.html?q=Range%20Rover"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img
+                    src="images/brands/Range Rover-logo.png"
+                    style="transform: scale(1.3)"
+                    alt="" /></span
+                ><span>Range Rover</span></a
+              >
+              <a class="brand" href="listings.html?q=Maserati"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/Maserati-logo.png" alt="" /></span
+                ><span>Maserati</span></a
+              >
+              <a class="brand" href="listings.html?q=Toyota"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/Toyota-logo.png" alt="" /></span
+                ><span>Toyota</span></a
+              >
+              <a class="brand" href="listings.html?q=Lexus"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/Lexus-logo.png" alt="" /></span
+                ><span>Lexus</span></a
+              >
+              <a class="brand" href="listings.html?q=Cadillac"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img
+                    src="images/brands/Cadillac-logo.png"
+                    style="transform: scale(1.8)"
+                    alt="" /></span
+                ><span>Cadillac</span></a
+              >
+              <a class="brand" href="listings.html?q=Nissan"
+                ><span class="blogo mono" aria-hidden="true"
+                  ><img src="images/brands/Nissan-logo.png" alt="" /></span
+                ><span>Nissan</span></a
+              >
+              <!-- same list again so the strip can loop forever -->
+              <span
+                class="brand-copy"
+                aria-hidden="true"
+                style="display: contents"
+              >
+                <a class="brand" href="listings.html?q=Mercedes" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/mercides-logo.png" alt="" /></span
+                  ><span>Mercedes</span></a
+                >
+                <a class="brand" href="listings.html?q=BMW" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/bmw-logo.png" alt="" /></span
+                  ><span>BMW</span></a
+                >
+                <a class="brand" href="listings.html?q=Bentley" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/bentally-logo.png"
+                      style="transform: scale(1.5)"
+                      alt="" /></span
+                  ><span>Bentley</span></a
+                >
+                <a class="brand" href="listings.html?q=Porsche" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/porsche-logo.png" alt="" /></span
+                  ><span>Porsche</span></a
+                >
+                <a
+                  class="brand"
+                  href="listings.html?q=Lamborghini"
+                  tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/Lamborghini-logo.png"
+                      alt="" /></span
+                  ><span>Lamborghini</span></a
+                >
+                <a
+                  class="brand"
+                  href="listings.html?q=Rolls-Royce"
+                  tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/RollsRoyce-logo.png"
+                      alt="" /></span
+                  ><span>Rolls-Royce</span></a
+                >
+                <a class="brand" href="listings.html?q=Ferrari" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/Ferrari-logo.png"
+                      style="transform: translateY(-10px)"
+                      alt="" /></span
+                  ><span>Ferrari</span></a
+                >
+                <a class="brand" href="listings.html?q=McLaren" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/McLaren-logo.png"
+                      style="transform: scale(1.5)"
+                      alt="" /></span
+                  ><span>McLaren</span></a
+                >
+                <a class="brand" href="listings.html?q=Audi" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/Audi-logo.png" alt="" /></span
+                  ><span>Audi</span></a
+                >
+                <a
+                  class="brand"
+                  href="listings.html?q=Aston%20Martin"
+                  tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/Aston Martin-logo.png"
+                      style="transform: scale(1.5)"
+                      alt="" /></span
+                  ><span>Aston Martin</span></a
+                >
+                <a
+                  class="brand"
+                  href="listings.html?q=Range%20Rover"
+                  tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/Range Rover-logo.png"
+                      style="transform: scale(1.3)"
+                      alt="" /></span
+                  ><span>Range Rover</span></a
+                >
+                <a class="brand" href="listings.html?q=Maserati" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/Maserati-logo.png" alt="" /></span
+                  ><span>Maserati</span></a
+                >
+                <a class="brand" href="listings.html?q=Toyota" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/Toyota-logo.png" alt="" /></span
+                  ><span>Toyota</span></a
+                >
+                <a class="brand" href="listings.html?q=Lexus" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/Lexus-logo.png" alt="" /></span
+                  ><span>Lexus</span></a
+                >
+                <a class="brand" href="listings.html?q=Cadillac" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img
+                      src="images/brands/Cadillac-logo.png"
+                      style="transform: scale(1.8)"
+                      alt="" /></span
+                  ><span>Cadillac</span></a
+                >
+                <a class="brand" href="listings.html?q=Nissan" tabindex="-1"
+                  ><span class="blogo mono" aria-hidden="true"
+                    ><img src="images/brands/Nissan-logo.png" alt="" /></span
+                  ><span>Nissan</span></a
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sec pop">
+        <div class="container">
+          <div class="pop-head">
+            <div>
+              <h2>Popular cars</h2>
+              <p class="mut sub">
+                Daily rental rates · Select dates for your total
+              </p>
+            </div>
+            <div class="arrows">
+              <button
+                type="button"
+                class="arrow"
+                id="popPrev"
+                aria-label="Previous cars"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                class="arrow"
+                id="popNext"
+                aria-label="Next cars"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div class="pc-track" id="popular"></div>
+          <p class="pop-more">
+            <a class="btn" href="listings.html">View all cars →</a><br />
+            <small class="mut"
+              >Choose dates to calculate your rental total.</small
+            >
+          </p>
+        </div>
+      </section>
+      <section class="sec alt">
+        <div class="container">
+          <span class="ey">Why Rovanta</span>
+          <h2>Premium service, without the complications</h2>
+          <div class="cols">
+            <div>
+              <span class="num">01</span>
+              <h3>Insured &amp; inspected</h3>
+              <p>Every car is checked before each rental and fully covered.</p>
+            </div>
+            <div>
+              <span class="num">02</span>
+              <h3>Transparent pricing</h3>
+              <p>
+                The daily rate is the rate. No surprise fees at pickup or
+                return.
+              </p>
+            </div>
+            <div>
+              <span class="num">03</span>
+              <h3>Confirmed by real people</h3>
+              <p>
+                Every request is reviewed by our team and you’re notified when
+                it’s approved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-cta">
+          <h2>Ready when you are. Pick your car.</h2>
+          <a class="btn" href="listings.html">Browse the fleet</a>
+        </div>
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" aria-label="Rovanta home">
+              <img src="assects/logo.png" alt="Rovanta" />
+            </a>
+            <p class="mut">
+              Premium car rental with clear pricing and a personal touch.
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-column">
+              <h3>Explore</h3>
+              <a href="index.html">Home</a
+              ><a href="listings.html">All Vehicles</a
+              ><a href="listings.html?type=Luxury%20sedan">Luxury Cars</a
+              ><a href="listings.html?type=SUV">SUVs</a>
+            </div>
+            <div class="footer-column">
+              <h3>Company</h3>
+              <a href="about.html">About Us</a
+              ><a href="core-values.html">Core Values</a
+              ><a href="careers.html">Careers</a
+              ><a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-column">
+              <h3>Support</h3>
+              <a href="faqs.html">FAQs</a
+              ><a href="privacy-policy.html">Privacy Policy</a
+              ><a href="terms-and-conditions.html">Terms &amp; Conditions</a
+              ><a href="help-center.html">Help Center</a>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 ROVANTA. All Rights Reserved.</p>
+          <button type="button" class="to-top">
+            Back to top <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+    <div class="auth-modal" id="loginModal" popover aria-labelledby="lt1">
+      <form class="modal-form" id="loginForm">
+        <button
+          type="button"
+          class="modal-close"
+          popovertarget="loginModal"
+          popovertargetaction="hide"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="lt1">Log in</h2>
+        <p class="modal-sub">Enter your details to access your account.</p>
+        <div>
+          <label for="li">Username or email</label
+          ><input id="li" autocomplete="username" required />
+        </div>
+        <div>
+          <label for="lp">Password</label
+          ><input
+            id="lp"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <p class="msg" id="loginMsg" role="alert"></p>
+        <button class="btn">Log in</button>
+        <p class="switch">
+          New to ROVANTA?
+          <button type="button" class="text-link" popovertarget="signupModal">
+            Create an account
+          </button>
+        </p>
+      </form>
+    </div>
+    <div class="auth-modal" id="signupModal" popover aria-labelledby="st1">
+      <form class="modal-form" id="signupForm" novalidate>
+        <button
+          type="button"
+          class="modal-close"
+          popovertarget="signupModal"
+          popovertargetaction="hide"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="st1">Create account</h2>
+        <p class="modal-sub">It takes less than a minute.</p>
+        <div>
+          <label for="sn">Username</label
+          ><input id="sn" autocomplete="username" />
+        </div>
+        <div>
+          <label for="se">Email</label
+          ><input id="se" type="email" autocomplete="email" />
+        </div>
+        <div>
+          <label for="sp">Phone</label
+          ><input id="sp" type="tel" autocomplete="tel" />
+        </div>
+        <div>
+          <label for="s1">Password</label
+          ><input
+            id="s1"
+            type="password"
+            autocomplete="new-password"
+            placeholder="At least 6 characters"
+          />
+        </div>
+        <p class="msg bad" id="sMsg" role="alert"></p>
+        <button class="btn">Create account</button>
+        <p class="switch">
+          Already have an account?
+          <button type="button" class="text-link" popovertarget="loginModal">
+            Log in
+          </button>
+        </p>
+      </form>
+    </div>
+    <div id="toast" role="status"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script src="JS/loader.js"></script>
+    <script src="JS/core.js"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/vehicle-art.js"></script>
+    <script src="JS/home.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/motion.js"></script>
+    <script src="JS/fx.js"></script>
+    <script src="JS/ux.js"></script>
+  </body>
+</html>

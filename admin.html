@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/buttons.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/toast.css" />
+<link rel="stylesheet" href="css/theme.css" />
+<title>Admin dashboard | ROVANTA</title>
+  </head>
+  <body data-page="admin">
+<header class="header">
+      <div class="container">
+        <a href="index.html" class="logo" aria-label="Rovanta home">
+          <img src="assects/logo.png" alt="">
+        </a>
+        <nav class="nav" id="nav" aria-label="Main">
+          <a href="index.html">Home</a><a href="listings.html">Fleet</a
+          ><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+        </nav>
+        <div class="auth-buttons" id="auth"></div>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <h1>Admin dashboard</h1>
+          <p>Manage vehicles, booking requests, employees and messages.</p>
+        </div>
+      </section>
+      <section class="sec" style="padding-top: 20px">
+        <div class="container" id="adm"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-cta">
+          <h2>Ready when you are. Pick your car.</h2>
+          <a class="btn" href="listings.html">Browse the fleet</a>
+        </div>
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" aria-label="Rovanta home">
+              <img src="assects/logo.png" alt="Rovanta">
+            </a>
+            <p class="mut">
+              Premium car rental with clear pricing and a personal touch. Hand-picked cars, a real person confirming every booking.
+            </p>
+            <a class="footer-mail" href="mailto:ar7126883@gmail.com">ar7126883@gmail.com</a>
+          </div>
+          <nav class="footer-nav" aria-label="Footer"><div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a><a href="listings.html">All Vehicles</a
+            ><a href="listings.html?type=Luxury%20sedan">Luxury Cars</a
+            ><a href="listings.html?type=SUV">SUVs</a>
+          </div>
+          <div class="footer-column">
+            <h3>Company</h3>
+            <a href="about.html">About Us</a
+            ><a href="core-values.html">Core Values</a
+            ><a href="careers.html">Careers</a
+            ><a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-column">
+            <h3>Support</h3>
+            <a href="faqs.html">FAQs</a
+            ><a href="privacy-policy.html">Privacy Policy</a
+            ><a href="terms-and-conditions.html">Terms &amp; Conditions</a
+            ><a href="help-center.html">Help Center</a>
+          </div></nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 ROVANTA. All Rights Reserved.</p>
+          <button type="button" class="to-top">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" role="status"></div>
+    <script src="JS/core.js"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/vehicle-form.js"></script>
+    <script src="JS/booking.js"></script>
+    <script src="JS/admin.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/motion.js"></script>
+  </body>
+</html>

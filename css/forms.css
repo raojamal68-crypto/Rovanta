@@ -1,0 +1,188 @@
+/* ============================================================
+   FORMS & BOXES – cards, form grid, labels, inputs, messages
+   Used on: EVERY page
+   ============================================================ */
+
+.box {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 18px 0;
+}
+form.g2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.f1 {
+  grid-column: 1/-1;
+}
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 11px 13px;
+  min-width: 0;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ac);
+  outline-offset: 1px;
+}
+.bad {
+  color: #ef4444;
+  font-weight: 700;
+}
+.ok {
+  color: #22c55e;
+  font-weight: 700;
+}
+.msg {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.9rem;
+}
+
+
+/* "Add a driver" tick box (booking form) */
+.drv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin: 0;
+}
+.drv input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ac);
+}
+
+/* Departure + destination boxes side by side */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 520px) {
+  .pair { grid-template-columns: 1fr; }
+}
+
+/* The real map (Leaflet / OpenStreetMap) */
+.map-wrap {
+  position: relative;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bd);
+  z-index: 0;               /* keep Leaflet's panes under the header and modals */
+}
+.map-note {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+/* Place suggestions under the departure / destination boxes */
+.pair > div { position: relative; }
+.sug {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 1000;            /* above the map */
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.sug[hidden] { display: none; }
+.sug li {
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.sug li:hover,
+.sug li.on { background: #262626; }
+
+/* Trip summary: distance, time, weather and suggested cars */
+.tinfo {
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+}
+.tinfo h3 { margin: 0 0 10px; }
+.tinfo h4 { margin: 16px 0 8px; }
+.tstats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tstats div { display: grid; gap: 2px; }
+.tstats small { color: var(--mut); font-size: 0.78rem; }
+.tstats b { font-size: 1.05rem; }
+.twx { list-style: none; margin: 12px 0 4px; padding: 0; font-size: 0.9rem; }
+.tnote { font-size: 0.78rem; margin: 6px 0 10px; }
+.tfit { margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; border: 1px solid var(--bd); }
+.tfit.ok { border-color: #1f7a3f; }
+.tfit.no { border-color: var(--ac); }
+.tsug { display: grid; gap: 8px; }
+.tcar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+.tcar:hover { border-color: var(--ac); }
+.tcar em { font-style: normal; font-size: 0.82rem; }
+.tcar em.ok { color: #4cc77a; }
+.tcar em.no { color: #ff8a80; }
+@media (max-width: 520px) {
+  .tstats { grid-template-columns: 1fr; }
+}
+
+/* Car photo + text inside a suggestion */
+.timg {
+  flex: 0 0 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(120px 70px at 50% 60%, #1a1a1a, var(--card));
+}
+.timg img { width: 100%; height: auto; display: block; }
+.ttxt { display: grid; gap: 2px; min-width: 0; }
+@media (max-width: 420px) {
+  .tcar { flex-direction: column; align-items: stretch; }
+  .timg { flex-basis: auto; }
+}
+
+@media (max-width: 520px) {
+  form.g2, .pair { grid-template-columns: minmax(0, 1fr); }
+  input[type="date"] { display: block; max-width: 100%; }
+}

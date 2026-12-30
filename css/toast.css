@@ -1,0 +1,21 @@
+/* ============================================================
+   TOAST – small pop-up message at the bottom
+   Used on: EVERY page
+   ============================================================ */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(90px);
+  background: var(--ac);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 700;
+  transition: transform 0.3s;
+  z-index: 99;
+}
+#toast.on {
+  transform: translateX(-50%);
+}

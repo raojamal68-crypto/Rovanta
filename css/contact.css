@@ -1,0 +1,18 @@
+/* ============================================================
+   CONTACT PAGE – email / phone / location cards
+   Used on: contact.html
+   ============================================================ */
+
+.cc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+.cc .box {
+  margin: 0;
+}
+.cc a {
+  color: var(--ac);
+  font-weight: 700;
+}

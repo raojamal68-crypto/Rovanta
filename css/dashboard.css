@@ -1,0 +1,266 @@
+/* ============================================================
+   DASHBOARDS & TABLES – tabs, stat cards, tables, status tags
+   Used on: account.html, admin.html, agent.html
+   ============================================================ */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.tab {
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.tab.on {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.stats .box {
+  margin: 0;
+}
+.stats b {
+  display: block;
+  font-size: 1.9rem;
+  color: var(--ac);
+}
+/* Tables scroll inside their own box (max 72% of the screen height), so the
+   horizontal scrollbar is always visible – no need to reach the page bottom first.
+   Header row stays on top while scrolling down. */
+.tw {
+  overflow: auto;
+  max-height: 72vh;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--bd);
+  white-space: nowrap;
+}
+td.wr {
+  white-space: normal;
+  min-width: 220px;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  color: var(--mut);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+td .btn,
+td .login-btn {
+  margin-right: 4px;
+}
+.tag {
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid var(--bd);
+}
+.ap {
+  color: #22c55e;
+}
+.pe {
+  color: #f59e0b;
+}
+.rj {
+  color: #ef4444;
+}
+.dn {
+  color: #38bdf8;
+}
+.star {
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+textarea {
+  resize: vertical;
+}
+
+/* ---- Messages (customer page + admin tab): flat, quiet and easy to read ---- */
+.bk-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.bk-h h3 {
+  margin: 0 0 4px;
+}
+.pill-new {
+  color: #ef4444;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-right: 10px;
+}
+.note {
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+}
+.thr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px 2px;
+  margin: 12px 0;
+}
+.bub {
+  max-width: min(560px, 86%);
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.bub p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bub .bm {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bdel {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--mut);
+  cursor: pointer;
+  opacity: 0.6;
+}
+.bub:hover .bdel,
+.bdel:focus-visible {
+  opacity: 1;
+  color: #ef4444;
+}
+.bub small {
+  display: block;
+  color: var(--mut);
+  font-size: 0.75rem;
+}
+.bub.in {
+  align-self: flex-start;
+}
+.bub.out {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--ac) 12%, var(--bg));
+}
+.bub.new::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.bub .btn,
+.bub .infoq {
+  margin-top: 8px;
+}
+.reply {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.reply input {
+  flex: 1;
+}
+.infoq {
+  display: grid;
+  gap: 6px;
+}
+.cx {
+  margin-top: 10px;
+}
+.chat {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 16px;
+  align-items: start;
+}
+.cvl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+.cv {
+  position: relative;
+  text-align: left;
+  padding: 9px 36px 9px 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--fg);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+}
+.cv:hover {
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+}
+.cv.on {
+  border-left-color: var(--ac);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+.cv small {
+  display: block;
+  color: var(--mut);
+  text-transform: capitalize;
+  font-size: 0.78rem;
+}
+.cv .nbadge {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .chat {
+    grid-template-columns: 1fr;
+  }
+  .cvl {
+    max-height: 200px;
+  }
+}

@@ -1,0 +1,64 @@
+/* ============================================================
+   LOGIN / SIGN-UP MODALS – popover dialogs
+   Used on: every page except admin.html and agent.html
+   ============================================================ */
+
+.auth-modal {
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--fg);
+  padding: 0;
+  width: min(420px, 92vw);
+  margin: auto;
+}
+.auth-modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+.modal-form {
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  background: none;
+  border: 0;
+  color: var(--mut);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.modal-form h2 {
+  margin: 0;
+}
+.modal-sub {
+  margin: 0;
+  color: var(--mut);
+}
+.text-link {
+  background: none;
+  border: 0;
+  color: var(--ac);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+.switch {
+  margin: 0;
+  color: var(--mut);
+  font-size: 0.9rem;
+}
+.chk {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 400;
+}
+.chk input {
+  width: auto;
+}

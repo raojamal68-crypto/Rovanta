@@ -1,0 +1,205 @@
+/* ============================================================
+   MOTION – minimal transitions and animation, shared by all pages
+   Page change, load-in, hover/press feedback, modals
+   ============================================================ */
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html {
+  scroll-padding-top: 84px;
+}
+
+/* ---- Page-to-page transition (cross-fade; header stays put) ---- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+/* Fallback for browsers without view transitions: gentle fade-in */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports not selector(:active-view-transition) {
+  main {
+    animation: page-in 0.4s var(--ease) both;
+  }
+}
+
+/* ---- Load-in: hero + page titles ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drive-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-text > *,
+.page-hero .container > * {
+  animation: rise 0.7s var(--ease) both;
+}
+.hero-text > :nth-child(2),
+.page-hero .container > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.hero-text > :nth-child(3),
+.page-hero .container > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.hero-text > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+@keyframes drive-up {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-car {
+  animation: drive-up 1.1s var(--ease) both;
+}
+
+/* ---- Hover & press feedback ---- */
+.btn,
+.signup-btn,
+.login-btn,
+.tab {
+  transition:
+    transform 0.2s var(--ease),
+    filter 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.btn:active,
+.signup-btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+}
+
+.vpic img {
+  transition: transform 0.5s var(--ease);
+}
+.vcard:hover .vpic img {
+  transform: scale(1.04);
+}
+.vgo {
+  display: inline-block;
+  transition:
+    transform 0.25s var(--ease),
+    color 0.2s;
+}
+.vcard:hover .vgo {
+  transform: translateX(3px);
+  color: var(--ac);
+}
+
+input,
+select,
+textarea {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--ac);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 25%, transparent);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Modals (popover): fade + slight scale ---- */
+.auth-modal {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.3s var(--ease),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+.auth-modal:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .auth-modal:popover-open {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.auth-modal::backdrop {
+  opacity: 0;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transition:
+    opacity 0.25s,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+.auth-modal:popover-open::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .auth-modal:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+/* ---- Toast: smoother ---- */
+#toast {
+  opacity: 0;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s;
+}
+#toast.on {
+  opacity: 1;
+}
+
+/* ---- Reduced motion: switch it all off ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

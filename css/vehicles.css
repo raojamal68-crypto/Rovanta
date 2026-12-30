@@ -1,0 +1,227 @@
+/* ============================================================
+   VEHICLES – vehicle cards, fleet filters, vehicle detail page
+   Used on: index.html, listings.html, vehicle.html
+   ============================================================ */
+
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 26px;
+}
+.vcard {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+  display: block;
+}
+.vcard:hover {
+  transform: translateY(-4px);
+  border-color: var(--ac);
+}
+.vpic {
+  padding: 18px 14px 4px;
+  background: radial-gradient(
+    300px 140px at 50% 60%,
+    #1a1a1a,
+    var(--card)
+  );
+}
+.vpic img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.vb {
+  padding: 16px 18px 18px;
+}
+.vb h3 {
+  margin: 4px 0;
+}
+.vtype {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mut);
+  font-weight: 700;
+}
+.vrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.pr {
+  color: var(--ac);
+  font-weight: 700;
+}
+.pr small {
+  color: var(--mut);
+  font-weight: 400;
+}
+.vgo {
+  font-weight: 700;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin: 26px 0 8px;
+}
+@media (max-width: 640px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vd {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .vd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Let columns shrink to the screen instead of stretching to their content */
+.vd > * { min-width: 0; }
+.vd h1 { overflow-wrap: anywhere; }
+.vpic.big {
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  padding: 30px;
+}
+.big-pr {
+  font-size: 1.7rem;
+}
+.crumbs {
+  font-size: 0.85rem;
+  color: var(--mut);
+  margin-bottom: 10px;
+}
+
+/* Vehicle specifications + rental terms (under the car photo) */
+.spec { margin-top: 34px; }
+.spec h2 { margin: 0 0 8px; font-size: 1.7rem; }
+.srow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bd);
+  font-size: 0.95rem;
+}
+.srow span { color: var(--mut); }
+.srow b { text-align: right; }
+.blogo { height: 22px; width: auto; vertical-align: middle; margin-right: 8px; }
+.srow b { display: inline-flex; align-items: center; }
+
+/* Photo gallery on the vehicle page */
+.gmain { position: relative; }
+.gnav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gnav:hover { border-color: var(--ac); }
+.gnav.prev { left: 10px; }
+.gnav.next { right: 10px; }
+.gcount {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+.gthumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; }
+.gth {
+  flex: 0 0 84px;
+  padding: 4px;
+  border: 2px solid var(--bd);
+  border-radius: 10px;
+  background: var(--card);
+  cursor: pointer;
+}
+.gth.on { border-color: var(--ac); }
+.gth img { width: 100%; height: auto; display: block; }
+
+@media (max-width: 520px) {
+  .vgrid { grid-template-columns: minmax(0, 1fr); }
+  .vpic.big { padding: 12px; }
+  .vd .box { padding: 16px; }
+  .vd h1 { font-size: 2.1rem !important; } /* beats the larger theme.css heading */
+}
+
+/* Phones and small tablets: photos, then name / price / booking, then specifications */
+@media (max-width: 860px) {
+  .vd { row-gap: 0; }
+  .vd > div:first-child { display: contents; }
+  .vd > div:last-child { order: 1; margin-top: 22px; }
+  .vd .spec { order: 2; min-width: 0; }
+}
+
+/* ---------- 3D viewer button + popup (vehicle page) ---------- */
+.v3d-btn { width: 100%; margin-top: 14px; display: flex; justify-content: center; gap: 8px; }
+.v3d {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0, 0, 0, 0.82);
+  display: grid; place-items: center; padding: 16px;
+}
+.v3d-card {
+  width: min(1100px, 100%); height: min(720px, 90svh);
+  background: radial-gradient(900px 500px at 50% 40%, #232323, #0b0b0b);
+  border: 1px solid var(--bd); border-radius: 20px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.v3d-top { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--bd); }
+.v3d-top .mut { font-size: 0.85rem; margin-left: auto; }
+.v3d-x {
+  background: none; border: 1px solid #3a3a3a; color: #fff; width: 36px; height: 36px;
+  border-radius: 50%; font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.v3d-x:hover { border-color: var(--ac); color: var(--ac); }
+.v3d-stage { position: relative; flex: 1; min-height: 0; }
+/* fill the whole stage (model-viewer has its own 300x150 default size, so it must be forced) */
+.v3d model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+/* Minimal loader: a thin spinning ring + one line of text */
+.v3d-load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #bbb; font-size: 0.85rem; letter-spacing: 0.04em; pointer-events: none; }
+.v3d-load[hidden] { display: none; }
+.v3d-load i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); border-top-color: var(--ac); animation: v3dspin 0.9s linear infinite; }
+@keyframes v3dspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .v3d-load i { animation-duration: 3s; } }
+/* Exterior / Interior switch */
+.v3d-tabs { display: inline-flex; border: 1px solid #3a3a3a; border-radius: 99px; padding: 2px; }
+.v3d-tabs button { background: none; border: 0; color: #bbb; font: inherit; font-size: 0.85rem; font-weight: 600; padding: 5px 14px; border-radius: 99px; cursor: pointer; }
+.v3d-tabs button.on { background: var(--ac); color: #fff; }
+.v3d-tabs button:disabled { opacity: 0.4; cursor: default; }
+.v3d-err { margin: auto; color: #bbb; padding: 20px; }
+@media (max-width: 600px) { .v3d-top .mut { display: none; } .v3d-top { gap: 8px; padding: 12px; } .v3d-x { margin-left: auto; } }
+
+/* ---- All brands page ---- */
+.bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.bcard { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--card); border: 1px solid var(--bd); border-radius: 16px; color: var(--fg); text-decoration: none; transition: transform 0.15s, border-color 0.15s; }
+.bcard:hover { transform: translateY(-3px); border-color: var(--ac); }
+.bmk { width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 1px solid var(--bd); display: grid; place-items: center; overflow: hidden; }
+.bmk img { width: 70%; height: 70%; object-fit: contain; }
+.bmk b { font-size: 1.6rem; color: #0b0b0b; font-family: var(--display); }
+.bcard h3 { margin: 0; }
+.bcard ul { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--mut); }

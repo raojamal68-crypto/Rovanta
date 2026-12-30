@@ -1,0 +1,117 @@
+/* ============================================================
+   FOOTER – call-to-action strip, brand, link columns, bottom bar
+   Used on: EVERY page
+   ============================================================ */
+
+.footer {
+  border-top: 1px solid var(--bd);
+  margin-top: 40px;
+  padding: 0 0 26px;
+}
+
+/* Call-to-action strip */
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--bd);
+}
+.footer-cta h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+}
+
+/* Main area: two halves – brand info (50%) and footer navigation (50%) */
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px clamp(24px, 4vw, 64px);
+  padding: 44px 0 10px;
+}
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px clamp(20px, 3vw, 48px);
+}
+@media (max-width: 760px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .footer-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.footer .logo {
+  width: 150px;
+  justify-self: start;
+}
+.footer-brand p {
+  max-width: 300px;
+  margin: 14px 0 0;
+}
+.footer h3 {
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ac);
+  margin-bottom: 12px;
+}
+.footer-column a {
+  display: block;
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--fg);
+  transition: color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-column a:hover {
+  color: var(--ac);
+  transform: translateX(4px);
+}
+
+/* Bottom bar */
+.footer-bottom {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bd);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--mut);
+  font-size: 0.88rem;
+}
+.footer-bottom p {
+  margin: 0;
+}
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  padding: 6px 14px;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.to-top span {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.to-top:hover {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+.to-top:hover span {
+  transform: translateY(-3px);
+}

@@ -1,0 +1,230 @@
+/* THEME – new fonts, minimal inner-page design, scrollbar. Loaded last on every page.
+   Landing page (data-page="index") keeps its layout from home.css; only fonts/effects apply. */
+:root {
+  --display: "Bricolage Grotesque", "Arial", sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+  --bd: #222;
+  --card: #0f0f0f;
+  --mut: #8c8c8c;
+  --r: 20px;
+}
+body {
+  font: 400 16.5px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pc-price small {
+  font-family: var(--body);
+}
+
+/* Landing: keep the original condensed, uppercase look using the width axis */
+body[data-page="index"]
+  :is(
+    h1,
+    h2,
+    h3,
+    .ey,
+    .num,
+    .cat-name,
+    .pc-price,
+    .btn,
+    .nav,
+    .login-btn,
+    .signup-btn
+  ) {
+  font-stretch: 76%;
+  letter-spacing: 0.02em;
+}
+body[data-page="index"] .ey {
+  letter-spacing: 0.18em;
+}
+
+/* Inner pages: sentence case, quiet, spacious */
+body:not([data-page="index"]) :is(h1, h2) {
+  text-transform: none;
+  font-stretch: 92%;
+}
+body:not([data-page="index"]) h1 {
+  font-size: clamp(2.6rem, 6.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+body:not([data-page="index"]) h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.page-hero {
+  border: 0;
+  padding: 96px 0 40px;
+}
+.page-hero p {
+  font-size: 1.15rem;
+  max-width: 520px;
+}
+section.sec {
+  padding: 64px 0;
+}
+.alt {
+  background: #0b0b0b;
+  border: 0;
+}
+
+/* Header: lighter, nav in sentence case */
+.header {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.header .container {
+  height: 84px;
+}
+.nav,
+.header .login-btn,
+.header .signup-btn,
+.btn {
+  font-family: var(--body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+body:not([data-page="index"]) .btn {
+  font-size: 0.95rem;
+  padding: 13px 28px;
+}
+.nav a::after {
+  bottom: 2px;
+}
+
+/* Cards & forms */
+.vcard,
+.box {
+  border-radius: var(--r);
+  border-color: var(--bd);
+  background: var(--card);
+}
+.vcard:hover {
+  border-color: #3a3a3a;
+}
+.vtype,
+.footer h3 {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--mut);
+}
+.footer h3 {
+  font-size: 0.9rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+.pr {
+  color: var(--fg);
+}
+input,
+select,
+textarea {
+  border-radius: 12px;
+  background: #0b0b0b;
+  border: 1px solid var(--bd);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0;
+  border-color: var(--ac);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac) 18%, transparent);
+}
+label {
+  font-weight: 500;
+  color: var(--mut);
+}
+.footer {
+  border: 0;
+  margin-top: 0;
+  background: #0b0b0b;
+}
+.footer-cta h2 {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+}
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
+}
+
+/* Scrollbar: slim, quiet, no arrows */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fff;
+  background-clip: content-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+  }
+}
+
+/* Vehicle cards: brand logo beside the name */
+.vhead,
+.pc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vhead .blogo,
+.pc-head .blogo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  object-fit: contain;
+}
+.vhead h3 {
+  margin: 0;
+}
+
+/* Footer: full-width, edge to edge */
+.footer {
+  width: 100%;
+  max-width: none;
+}
+.footer .container {
+  max-width: none;
+  width: 100%;
+  padding-inline: clamp(20px, 5vw, 72px);
+}
+
+.footer-brand p {
+  max-width: 380px;
+}
+.footer .logo {
+  width: 190px;
+}
+
+/* Cards: no red glow, neutral surfaces */
+.vcard:hover,
+.pcard:hover {
+  border-color: #3a3a3a;
+}
+.vpic,
+.pc-media {
+  background: #141414;
+}

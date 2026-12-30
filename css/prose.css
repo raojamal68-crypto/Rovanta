@@ -1,0 +1,15 @@
+/* ============================================================
+   TEXT PAGES – About, Core values, Careers, FAQs, Help, Privacy, Terms
+   Used on: pages with <div class="container prose">
+   ============================================================ */
+
+.prose {
+  max-width: 760px;
+}
+.prose h2 {
+  font-size: 1.3rem;
+  margin-top: 1.6em;
+}
+.prose p {
+  color: var(--mut);
+}

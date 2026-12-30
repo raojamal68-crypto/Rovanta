@@ -1,0 +1,225 @@
+/* ============================================================
+   HEADER – centered logo, navigation on the left, login on the right
+   Used on: EVERY page
+   ============================================================ */
+
+.header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  view-transition-name: site-header;
+}
+.header.scrolled {
+  border-bottom-color: var(--bd);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.header .container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 92px;
+}
+
+/* Logo – always in the middle column */
+.logo {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  justify-self: center;
+  color: var(--fg);
+  width: 230px;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Nav – left */
+.nav {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  gap: 4px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav a {
+  position: relative;
+  padding: 8px 11px;
+  border-radius: 99px;
+  color: var(--mut);
+  transition: color 0.2s;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ac);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--fg);
+}
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Login / sign up – right */
+.auth-buttons {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.header .login-btn,
+.header .signup-btn {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  padding: 8px 20px;
+  white-space: nowrap;
+}
+.header .login-btn {
+  border-color: #3a3a3a;
+  color: var(--fg);
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.header .login-btn:hover {
+  border-color: var(--ac);
+  background: color-mix(in srgb, var(--ac) 14%, transparent);
+}
+
+/* Hamburger (mobile) */
+.nav-mobile {
+  display: none;
+}
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header .container {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    height: 78px;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+  .nav-mobile {
+    display: block;
+  }
+  .logo {
+    width: 140px;
+  }
+  .menu-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 10px;
+    margin-left: -10px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--fg);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav {
+    justify-self: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--bd);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s 0.3s;
+  }
+  .nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .nav a {
+    padding: 12px 10px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    color: var(--fg);
+  }
+  .nav a::after {
+    display: none;
+  }
+  .nav a[aria-current="page"] {
+    color: var(--ac);
+  }
+  .header .login-btn,
+  .header .signup-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  .auth-buttons .login-btn:not([popovertarget]):not(button) {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .header .login-btn[popovertarget],
+  .header a.signup-btn[href="listings.html"] {
+    display: none;
+  }
+  .logo {
+    width: 120px;
+  }
+}
+
+/* Unread-message alert on "My bookings" / "Dashboard" and on the admin messages list */
+.nbadge { display: inline-block; min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 99px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 800; text-align: center; animation: nbp 1.6s infinite; }
+.nbadge[hidden] { display: none; }
+@keyframes nbp { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }

@@ -1,0 +1,61 @@
+
+
+.login-btn,
+.signup-btn,
+.btn {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--bd);
+  background: none;
+  color: var(--fg);
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+.signup-btn,
+.btn {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+.btn {
+  padding: 12px 26px;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.btn:hover,
+.signup-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.btn.g {
+  background: none;
+  border-color: #555;
+  color: var(--fg);
+}
+.hero .btn.g {
+  color: #0b0b0b;
+  border-color: #0b0b0b;
+}
+.hero .btn.g:hover {
+  background: #0b0b0b;
+  color: #fff;
+}
+.btn.s {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+.btn.d {
+  background: #7f0400;
+  border-color: #7f0400;
+}
+.btn.k {
+  background: #16a34a;
+  border-color: #16a34a;
+}
